@@ -22,22 +22,36 @@ if (! defined('ABSPATH')) {
 <!-- wp:elio/datetime {"displayType":"date","format":"D j M","style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.12em","fontWeight":"600"}},"fontSize":"small"} /--></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
-<div class="wp-block-group"><!-- wp:elio/condition-icon {"isDecorative":true,"style":{"dimensions":{"width":"56px"}}} /-->
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group"><!-- wp:elio/condition-icon {"isDecorative":true,"style":{"dimensions":{"width":"64px"}}} /-->
 
-<!-- wp:elio/temperature {"style":{"typography":{"fontWeight":"300","letterSpacing":"-0.03em","lineHeight":"1"}},"fontSize":"xx-large"} /--></div>
+<!-- wp:elio/temperature {"style":{"typography":{"fontSize":"clamp(3rem, 8vw, 4.5rem)","fontWeight":"200","letterSpacing":"-0.04em","lineHeight":"1"}}} /--></div>
 <!-- /wp:group -->
 
-<!-- wp:elio/condition-description /-->
+<!-- wp:group {"style":{"spacing":{"blockGap":"0.25em"}},"layout":{"type":"flex","orientation":"vertical"}} -->
+<div class="wp-block-group"><!-- wp:elio/condition-description {"fontSize":"large"} /-->
 
-<!-- wp:elio/temperature {"displayType":"feels-like","showPrefix":true,"prefix":"<?php echo esc_html__('Feels like', 'elio-blocks'); ?>"} /-->
+<!-- wp:elio/temperature {"displayType":"feels-like","showPrefix":true,"prefix":"<?php echo esc_html__('Feels like', 'elio-blocks'); ?>","fontSize":"small"} /--></div>
+<!-- /wp:group -->
 
-<!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap"}} -->
-<div class="wp-block-group"><!-- wp:elio/wind-speed {"showPrefix":true,"prefix":"<?php echo esc_html__('Wind', 'elio-blocks'); ?>"} /-->
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group"><!-- wp:group {"style":{"spacing":{"blockGap":"0.35em"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group"><!-- wp:icon {"icon":"elio/wind","ariaLabel":"<?php echo esc_attr__('Wind', 'elio-blocks'); ?>","style":{"dimensions":{"width":"18px"}}} /-->
 
-<!-- wp:elio/humidity {"showPrefix":true,"prefix":"<?php echo esc_html__('Humidity', 'elio-blocks'); ?>"} /-->
+<!-- wp:elio/wind-speed /--></div>
+<!-- /wp:group -->
 
-<!-- wp:elio/precipitation {"showPrefix":true,"prefix":"<?php echo esc_html__('Precipitation', 'elio-blocks'); ?>"} /--></div>
+<!-- wp:group {"style":{"spacing":{"blockGap":"0.35em"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group"><!-- wp:icon {"icon":"elio/droplet","ariaLabel":"<?php echo esc_attr__('Humidity', 'elio-blocks'); ?>","style":{"dimensions":{"width":"18px"}}} /-->
+
+<!-- wp:elio/humidity /--></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"0.35em"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group"><!-- wp:icon {"icon":"elio/umbrella","ariaLabel":"<?php echo esc_attr__('Precipitation', 'elio-blocks'); ?>","style":{"dimensions":{"width":"18px"}}} /-->
+
+<!-- wp:elio/precipitation /--></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->
 
 <!-- wp:elio/provider-attribution /-->

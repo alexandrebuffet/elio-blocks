@@ -19,13 +19,17 @@ if (! defined('ABSPATH')) {
 <!-- wp:elio/location {"level":3} /-->
 
 <!-- wp:elio/forecast -->
-<!-- wp:elio/forecast-template {"layout":{"type":"grid","columnCount":1}} -->
-<!-- wp:group {"layout":{"type":"grid","columnCount":5}} -->
+<!-- wp:elio/forecast-template {"style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"grid","columnCount":1}} -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"grid","columnCount":5}} -->
 <div class="wp-block-group"><!-- wp:elio/datetime {"displayType":"date","format":"l","currentAsLabel":true} /-->
 
 <!-- wp:elio/condition-icon {"style":{"dimensions":{"width":"26px"}}} /-->
 
-<!-- wp:elio/precipitation-probability /-->
+<!-- wp:group {"style":{"spacing":{"blockGap":"0.35em"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group"><!-- wp:icon {"icon":"elio/umbrella","ariaLabel":"<?php echo esc_attr__('Chance of precipitation', 'elio-blocks'); ?>","style":{"dimensions":{"width":"16px"}}} /-->
+
+<!-- wp:elio/precipitation-probability /--></div>
+<!-- /wp:group -->
 
 <!-- wp:elio/daily-temperature /-->
 
