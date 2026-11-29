@@ -137,7 +137,7 @@ const FORECAST_ATTRIBUTES = { align: 'wide' };
 const variations = [
 	{
 		name: 'elio/current-weather',
-		title: __( 'Default', 'elio-blocks' ),
+		title: __( 'Observation', 'elio-blocks' ),
 		description: __(
 			'Display the location with its current temperature and weather condition.',
 			'elio-blocks'
@@ -152,7 +152,7 @@ const variations = [
 	},
 	{
 		name: 'elio/current-weather-minimalist',
-		title: __( 'Minimal', 'elio-blocks' ),
+		title: __( 'Minimal Observation', 'elio-blocks' ),
 		description: __(
 			'Display the current weather condition icon and temperature.',
 			'elio-blocks'
@@ -173,7 +173,7 @@ const variations = [
 	},
 	{
 		name: 'elio/current-weather-hourly-forecast',
-		title: __( 'Hourly Forecast', 'elio-blocks' ),
+		title: __( 'Hourly Bulletin', 'elio-blocks' ),
 		description: __(
 			'Display the current weather and an hourly forecast.',
 			'elio-blocks'
@@ -188,7 +188,7 @@ const variations = [
 	},
 	{
 		name: 'elio/current-weather-daily-forecast',
-		title: __( 'Daily Forecast', 'elio-blocks' ),
+		title: __( 'Daily Bulletin', 'elio-blocks' ),
 		description: __(
 			'Display the current weather and a daily forecast.',
 			'elio-blocks'

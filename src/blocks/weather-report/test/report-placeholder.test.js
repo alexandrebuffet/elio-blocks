@@ -72,13 +72,13 @@ const BLOCK_TYPE = { title: 'Weather' };
 const VARIATIONS = [
 	{
 		name: 'elio/current-weather',
-		title: 'Default',
+		title: 'Observation',
 		attributes: {},
 		innerBlocks: [ [ 'elio/location' ], [ 'elio/temperature' ] ],
 	},
 	{
 		name: 'elio/current-weather-minimalist',
-		title: 'Minimal',
+		title: 'Minimal Observation',
 		attributes: {
 			layout: {
 				type: 'flex',
@@ -147,9 +147,9 @@ describe( 'weather-report placeholder', () => {
 			renderPlaceholder();
 
 		click( button( container, 'Start blank' ) );
-		click( button( container, 'Minimal' ) );
+		click( button( container, 'Minimal Observation' ) );
 
-		// Minimal lays the icon and the temperature out in a row, as its icon shows.
+		// Minimal Observation lays the icon and the temperature out in a row, as its icon shows.
 		expect( setAttributes ).toHaveBeenCalledWith( {
 			layout: {
 				type: 'flex',
