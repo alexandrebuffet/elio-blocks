@@ -81,6 +81,11 @@ class RegisterBlockPatterns implements HookInterface
                 'description' => __('The current temperature very large, the details stacked beside it. Full width, for the top of a page.', 'elio-blocks'),
                 'keywords'    => array( _x('current', 'pattern keyword', 'elio-blocks'), _x('conditions', 'pattern keyword', 'elio-blocks'), _x('now', 'pattern keyword', 'elio-blocks') ),
             ),
+            'observation-minimal'   => array(
+                'title'       => __('Minimal Observation', 'elio-blocks'),
+                'description' => __('The current condition icon and temperature on one line, for a header or a sidebar.', 'elio-blocks'),
+                'keywords'    => array( _x('current', 'pattern keyword', 'elio-blocks'), _x('now', 'pattern keyword', 'elio-blocks'), _x('temperature', 'pattern keyword', 'elio-blocks') ),
+            ),
             'bulletin-compact'      => array(
                 'title'       => __('Compact Bulletin', 'elio-blocks'),
                 'description' => __('The current conditions on one line, then the next five days in columns.', 'elio-blocks'),
