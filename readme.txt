@@ -1,4 +1,4 @@
-=== Elio Blocks ===
+=== Elio Blocks — Weather Forecast & Current Conditions for the Block Editor ===
 Contributors: alexandrebuffet
 Tags: weather, forecast, block-editor, blocks, location
 Requires at least: 6.7
