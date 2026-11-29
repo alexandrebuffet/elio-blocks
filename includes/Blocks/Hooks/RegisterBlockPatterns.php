@@ -62,9 +62,11 @@ class RegisterBlockPatterns implements HookInterface
     }
 
     /**
-     * Title and description of each pattern, by slug (the file in patterns/).
+     * Title, description and keywords of each pattern, by slug (the file in
+     * patterns/). The keywords carry the words a search uses that the family
+     * of the title does not: a Bulletin is found by "forecast".
      *
-     * @return array<string, array{title: string, description: string}>
+     * @return array<string, array{title: string, description: string, keywords: list<string>}>
      */
     public function getPatterns(): array
     {
@@ -72,26 +74,32 @@ class RegisterBlockPatterns implements HookInterface
             'observation-compact'   => array(
                 'title'       => __('Compact Observation', 'elio-blocks'),
                 'description' => __('The current conditions in a column: location and date, temperature, feels-like temperature, wind, humidity and precipitation.', 'elio-blocks'),
+                'keywords'    => array( _x('current', 'pattern keyword', 'elio-blocks'), _x('conditions', 'pattern keyword', 'elio-blocks'), _x('now', 'pattern keyword', 'elio-blocks') ),
             ),
             'observation-hero'      => array(
                 'title'       => __('Hero Observation', 'elio-blocks'),
                 'description' => __('The current temperature very large, the details stacked beside it. Full width, for the top of a page.', 'elio-blocks'),
+                'keywords'    => array( _x('current', 'pattern keyword', 'elio-blocks'), _x('conditions', 'pattern keyword', 'elio-blocks'), _x('now', 'pattern keyword', 'elio-blocks') ),
             ),
             'bulletin-compact'      => array(
                 'title'       => __('Compact Bulletin', 'elio-blocks'),
                 'description' => __('The current conditions on one line, then the next five days in columns.', 'elio-blocks'),
+                'keywords'    => array( _x('forecast', 'pattern keyword', 'elio-blocks'), _x('daily', 'pattern keyword', 'elio-blocks'), _x('week', 'pattern keyword', 'elio-blocks') ),
             ),
             'daily-forecast-list'   => array(
                 'title'       => __('Daily Forecast List', 'elio-blocks'),
                 'description' => __('The next seven days in rows: day, condition, chance of rain, lowest and highest temperatures.', 'elio-blocks'),
+                'keywords'    => array( _x('forecast', 'pattern keyword', 'elio-blocks'), _x('daily', 'pattern keyword', 'elio-blocks'), _x('week', 'pattern keyword', 'elio-blocks') ),
             ),
-            'hourly-forecast-strip' => array(
-                'title'       => __('Hourly Forecast Strip', 'elio-blocks'),
+            'bulletin-strip'        => array(
+                'title'       => __('Bulletin Strip', 'elio-blocks'),
                 'description' => __('The current conditions on one line, then the next twelve hours side by side.', 'elio-blocks'),
+                'keywords'    => array( _x('forecast', 'pattern keyword', 'elio-blocks'), _x('hourly', 'pattern keyword', 'elio-blocks'), _x('hours', 'pattern keyword', 'elio-blocks') ),
             ),
             'almanac-sun'           => array(
                 'title'       => __('Sun Almanac', 'elio-blocks'),
                 'description' => __('The day and the sun, centered: date, sunrise, sunset and UV index.', 'elio-blocks'),
+                'keywords'    => array( _x('sun', 'pattern keyword', 'elio-blocks'), _x('sunrise', 'pattern keyword', 'elio-blocks'), _x('sunset', 'pattern keyword', 'elio-blocks'), _x('UV', 'pattern keyword', 'elio-blocks') ),
             ),
         );
     }

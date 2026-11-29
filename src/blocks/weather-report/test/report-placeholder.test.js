@@ -71,13 +71,13 @@ const BLOCK_TYPE = { title: 'Weather' };
 
 const VARIATIONS = [
 	{
-		name: 'elio/current-weather',
+		name: 'elio/observation',
 		title: 'Observation',
 		attributes: {},
 		innerBlocks: [ [ 'elio/location' ], [ 'elio/temperature' ] ],
 	},
 	{
-		name: 'elio/current-weather-minimalist',
+		name: 'elio/observation-minimal',
 		title: 'Minimal Observation',
 		attributes: {
 			layout: {

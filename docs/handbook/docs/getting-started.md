@@ -22,9 +22,9 @@ The Weather block holds the blocks that show the data. Add, remove, reorder and 
 
 The **Forecast** block shows the hourly or daily forecast of its Weather block. It repeats its **Forecast Template** once per hour or day: design one row, with the blocks you want in it (date, temperature, condition icon…), and every row follows. The list starts at the hour or the day in progress, and moves on as time goes by.
 
-![The Hourly Forecast layout in the Block Editor, with the location in the block settings](img/editor-current-weather-hourly-forecast.png)
+![The Hourly Bulletin layout in the Block Editor, with the location in the block settings](img/editor-bulletin-hourly.png)
 
-![The Daily Forecast layout on the front end](img/front-current-weather-daily-forecast.png)
+![The Daily Bulletin layout on the front end](img/front-bulletin-daily.png)
 
 ## Design
 
