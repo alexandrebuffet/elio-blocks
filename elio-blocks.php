@@ -8,7 +8,7 @@
  * @license           GPL-2.0-or-later
  *
  * @wordpress-plugin
- * Plugin Name:       Elio Blocks
+ * Plugin Name:       Elio Blocks — Weather Forecast & Current Conditions for the Block Editor
  * Version:           1.0.1
  * Plugin URI:        https://alexandrebuffet.github.io/elio-blocks/
  * Description:       Easily display the current weather and forecasts for any location on your site, with blocks that feel native.
