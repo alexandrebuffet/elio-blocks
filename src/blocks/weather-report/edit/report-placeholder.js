@@ -21,8 +21,8 @@ import { useResizeObserver } from '@wordpress/compose';
  */
 import { useReportBlockVariations, REPORT_BLOCK_NAME } from '../utils';
 import sunCloud from '../../../icons/components/sun-cloud';
-import SearchLocationModal from '../../../block-editor/components/search-location-modal';
 import PatternSelectionModal, { useReportPatterns } from './pattern-selection';
+import PatternToolbar from './pattern-toolbar';
 
 /**
  * Renders the variation picker for "Start blank" (same pattern as Query's QueryVariationPicker).
@@ -50,16 +50,16 @@ function ReportVariationPicker( { icon, label, onSelect } ) {
 }
 
 /**
- * Renders the Report block placeholder when it has no inner blocks (same structure as Query's
- * QueryPlaceholder).
- * Primary "Search a location" opens the location search modal, then the designs (patterns) to
- * choose from; "Choose" opens the designs first, the report asking for its location once it has
- * one (see edit.js); "Start blank" shows the variation picker.
+ * Renders the Report block placeholder when it has no inner blocks, as Query's
+ * QueryPlaceholder: "Choose" opens the patterns, "Start blank" the variation
+ * picker; "Choose pattern" in the toolbar the patterns too. The report asks
+ * for its location once it has its blocks (see edit.js).
  *
  * @param {Object}                       props               Component props.
  * @param {string}                       props.clientId      Report block clientId.
  * @param {Object}                       props.attributes    Report block attributes.
  * @param {(attributes: Object) => void} props.setAttributes Block attributes setter.
+ * @param {boolean}                      props.isSelected    Whether the block is selected.
  * @param {string}                       props.name          Block name.
  * @return {Element} Element to render.
  */
@@ -67,10 +67,10 @@ export default function ReportPlaceholder( {
 	clientId,
 	attributes,
 	setAttributes,
+	isSelected,
 	name = REPORT_BLOCK_NAME,
 } ) {
 	const [ isStartingBlank, setIsStartingBlank ] = useState( false );
-	const [ isSearchModalOpen, setIsSearchModalOpen ] = useState( false );
 	const [ isPatternModalOpen, setIsPatternModalOpen ] = useState( false );
 	const hasPatterns = useReportPatterns( clientId ).length > 0;
 	const [ containerWidth, setContainerWidth ] = useState( 0 );
@@ -83,27 +83,22 @@ export default function ReportPlaceholder( {
 	const isSmallContainer =
 		containerWidth > 0 && containerWidth < SMALL_CONTAINER_BREAKPOINT;
 
-	const { blockType, activeBlockVariation, blockVariations } = useSelect(
+	const { blockType, activeBlockVariation } = useSelect(
 		( select ) => {
-			const {
-				getActiveBlockVariation,
-				getBlockType,
-				getBlockVariations,
-			} = select( blocksStore );
+			const { getActiveBlockVariation, getBlockType } =
+				select( blocksStore );
 			return {
 				blockType: getBlockType( name ),
 				activeBlockVariation: getActiveBlockVariation(
 					name,
 					attributes
 				),
-				blockVariations: getBlockVariations( name, 'block' ) || [],
 			};
 		},
 		[ name, attributes ]
 	);
 
 	const { replaceInnerBlocks } = useDispatch( blockEditorStore );
-	const defaultVariation = blockVariations?.[ 0 ];
 
 	const icon =
 		activeBlockVariation?.icon?.src ||
@@ -112,7 +107,6 @@ export default function ReportPlaceholder( {
 		sunCloud;
 	const label = activeBlockVariation?.title || blockType?.title;
 	const blockProps = useBlockProps( { ref: resizeObserverRef } );
-	const { location = {} } = attributes;
 
 	// The attributes of a variation are part of its layout, as its icon shows:
 	// Minimal puts the icon and the temperature in a centered row.
@@ -129,25 +123,6 @@ export default function ReportPlaceholder( {
 		}
 	};
 
-	const handleSelectLocation = ( selectedLocation ) => {
-		setAttributes( {
-			location: {
-				...location,
-				latitude: selectedLocation.latitude,
-				longitude: selectedLocation.longitude,
-				name: selectedLocation.name,
-			},
-		} );
-		setIsSearchModalOpen( false );
-		// Then the designs, previewed in that place; without any, the first
-		// (default) variation, so the block shows content immediately.
-		if ( hasPatterns ) {
-			setIsPatternModalOpen( true );
-		} else {
-			applyVariation( defaultVariation );
-		}
-	};
-
 	if ( isStartingBlank ) {
 		return (
 			<ReportVariationPicker
@@ -160,6 +135,13 @@ export default function ReportPlaceholder( {
 
 	return (
 		<div { ...blockProps }>
+			{ isSelected && (
+				<PatternToolbar
+					clientId={ clientId }
+					attributes={ attributes }
+					hasInnerBlocks={ false }
+				/>
+			) }
 			<Placeholder
 				className="wp-block-elio-report-placeholder block-editor-media-placeholder"
 				icon={ ! isSmallContainer && icon }
@@ -168,11 +150,11 @@ export default function ReportPlaceholder( {
 					! isSmallContainer &&
 					( hasPatterns
 						? __(
-								'Search a location, choose a design or start blank.',
+								'Choose a pattern for the weather report or start blank.',
 								'elio-blocks'
 							)
 						: __(
-								'Search a location or start blank.',
+								'Start blank and pick a layout.',
 								'elio-blocks'
 							) )
 				}
@@ -180,16 +162,9 @@ export default function ReportPlaceholder( {
 			>
 				{ ! isSmallContainer && (
 					<>
-						<Button
-							variant="primary"
-							onClick={ () => setIsSearchModalOpen( true ) }
-							__next40pxDefaultSize
-						>
-							{ __( 'Search a location', 'elio-blocks' ) }
-						</Button>
 						{ hasPatterns && (
 							<Button
-								variant="secondary"
+								variant="primary"
 								onClick={ () => setIsPatternModalOpen( true ) }
 								__next40pxDefaultSize
 							>
@@ -206,11 +181,6 @@ export default function ReportPlaceholder( {
 					</>
 				) }
 			</Placeholder>
-			<SearchLocationModal
-				isOpen={ isSearchModalOpen }
-				onRequestClose={ () => setIsSearchModalOpen( false ) }
-				onSelect={ handleSelectLocation }
-			/>
 			{ isPatternModalOpen && (
 				<PatternSelectionModal
 					clientId={ clientId }

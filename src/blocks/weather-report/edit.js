@@ -14,7 +14,7 @@ import { useWeatherForecastQuery } from '../../block-editor/hooks';
 import Inspector from './inspector';
 import ReportPlaceholder from './edit/report-placeholder';
 import LocationToolbar from './edit/location-toolbar';
-import ChangeDesignToolbar from './edit/change-design-toolbar';
+import PatternToolbar from './edit/pattern-toolbar';
 import { PROVIDER_ATTRIBUTION_BLOCK } from './variations';
 
 /**
@@ -40,8 +40,9 @@ export default function ReportEdit( props ) {
 
 	const { location = {}, provider = '', units = '' } = attributes;
 	const { latitude = '', longitude = '' } = location;
-	// A report inserted selected with its blocks but no location (a pattern
-	// from the inserter, or one chosen before the place) asks for it at once.
+	// A report inserted selected without a location asks for it as soon as it
+	// has its blocks: a pattern from the inserter, one chosen from its
+	// placeholder, or a variation after "Start blank".
 	// Decided when it mounts only: a report already in the post never does.
 	const [ asksLocation, setAsksLocation ] = useState(
 		() => isSelected && ! ( latitude && longitude )
@@ -102,9 +103,10 @@ export default function ReportEdit( props ) {
 						isInitiallyOpen={ asksLocation }
 						onClose={ () => setAsksLocation( false ) }
 					/>
-					<ChangeDesignToolbar
+					<PatternToolbar
 						clientId={ clientId }
 						attributes={ attributes }
+						hasInnerBlocks
 					/>
 				</>
 			) }

@@ -9,8 +9,8 @@ In the WordPress admin, visit **Plugins > Add New**, search for **Elio Blocks**,
 ## Add a Weather block
 
 1. In the Block Editor, insert the **Weather** block.
-2. Search for a location by name, or enter its coordinates. The editor shows its live weather right away.
-3. Pick a layout: **Default**, **Minimal**, **Hourly Forecast** or **Daily Forecast**. Or start blank and build your own.
+2. Choose a pattern, or start blank and pick a layout: **Observation**, **Minimal Observation**, **Hourly Bulletin** or **Daily Bulletin**.
+3. Search for a location by name, or enter its coordinates. The editor shows its live weather right away.
 
 ![The location search of the Weather block, with the places named Paris](img/editor-location-search.png)
 

@@ -113,20 +113,23 @@ function matchesSearch( pattern, search ) {
 }
 
 /**
- * Renders the modal listing the patterns of the report, previewed with its
- * location, provider, units and icons; the one clicked replaces the report
- * and keeps them.
+ * Renders the patterns of the report, previewed with its location, provider,
+ * units and icons; the one clicked replaces the report and keeps them. As the
+ * PatternSelection of the Query Loop: with a search in the modal, without in
+ * the toolbar dropdown, where the titles are tooltips.
  *
- * @param {Object}     props                Component props.
- * @param {string}     props.clientId       Report block clientId.
- * @param {Object}     props.attributes     Report block attributes.
- * @param {() => void} props.onRequestClose Closes the modal.
+ * @param {Object}  props                       Component props.
+ * @param {string}  props.clientId              Report block clientId.
+ * @param {Object}  props.attributes            Report block attributes.
+ * @param {boolean} [props.showSearch]          Shows the search field.
+ * @param {boolean} [props.showTitlesAsTooltip] Titles as tooltips.
  * @return {Element} Element to render.
  */
-export default function PatternSelectionModal( {
+export function PatternSelection( {
 	clientId,
 	attributes,
-	onRequestClose,
+	showSearch = true,
+	showTitlesAsTooltip = false,
 } ) {
 	const [ search, setSearch ] = useState( '' );
 	const { replaceBlock, selectBlock } = useDispatch( blockEditorStore );
@@ -147,6 +150,7 @@ export default function PatternSelectionModal( {
 		[ patterns, search, attributes ]
 	);
 
+	// The report is replaced: the modal or dropdown goes with it.
 	const handleClickPattern = ( pattern, blocks ) => {
 		const { newBlocks, reportClientIds } = getTransformedBlocksFromPattern(
 			blocks,
@@ -156,30 +160,54 @@ export default function PatternSelectionModal( {
 		if ( reportClientIds[ 0 ] ) {
 			selectBlock( reportClientIds[ 0 ] );
 		}
-		onRequestClose();
 	};
 
 	return (
-		<Modal
-			overlayClassName="wp-block-elio-weather-report__pattern-selection-modal"
-			title={ __( 'Choose a design', 'elio-blocks' ) }
-			onRequestClose={ onRequestClose }
-			isFullScreen
-		>
-			<div className="wp-block-elio-weather-report__pattern-selection-search">
-				<SearchControl
-					__nextHasNoMarginBottom
-					label={ __( 'Search', 'elio-blocks' ) }
-					placeholder={ __( 'Search', 'elio-blocks' ) }
-					value={ search }
-					onChange={ setSearch }
-				/>
-			</div>
+		<div className="wp-block-elio-weather-report__pattern-selection-content">
+			{ showSearch && (
+				<div className="wp-block-elio-weather-report__pattern-selection-search">
+					<SearchControl
+						__nextHasNoMarginBottom
+						label={ __( 'Search', 'elio-blocks' ) }
+						placeholder={ __( 'Search', 'elio-blocks' ) }
+						value={ search }
+						onChange={ setSearch }
+					/>
+				</div>
+			) }
 			<BlockPatternsList
 				blockPatterns={ previewedPatterns }
 				onClickPattern={ handleClickPattern }
-				label={ __( 'Designs of the Weather block', 'elio-blocks' ) }
+				showTitlesAsTooltip={ showTitlesAsTooltip }
+				label={ __( 'Patterns of the Weather block', 'elio-blocks' ) }
 			/>
+		</div>
+	);
+}
+
+/**
+ * Renders the modal of the patterns of the report, the "Choose" of its
+ * placeholder, as the Query Loop has one.
+ *
+ * @param {Object}     props                Component props.
+ * @param {string}     props.clientId       Report block clientId.
+ * @param {Object}     props.attributes     Report block attributes.
+ * @param {() => void} props.onRequestClose Closes the modal.
+ * @return {Element} Element to render.
+ */
+export default function PatternSelectionModal( {
+	clientId,
+	attributes,
+	onRequestClose,
+} ) {
+	return (
+		<Modal
+			overlayClassName="wp-block-elio-weather-report__pattern-selection-modal"
+			title={ __( 'Choose a pattern', 'elio-blocks' ) }
+			onRequestClose={ onRequestClose }
+			isFullScreen
+		>
+			<PatternSelection clientId={ clientId } attributes={ attributes } />
 		</Modal>
 	);
 }
