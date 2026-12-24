@@ -39,16 +39,30 @@ const DEFAULT_LEVEL_OPTIONS = [ 0, 1, 2, 3, 4, 5, 6 ];
 const REPORT_BLOCK_NAME = 'elio/weather-report';
 
 /**
- * Strips HTML tags for storing custom display names and accessible labels (RichText output).
+ * Reads the text of an HTML string (RichText output), for storing custom display names
+ * and accessible labels: tags removed, entities decoded.
  *
  * @param {string} html HTML string from RichText.
- * @return {string} Plain text with tags removed.
+ * @return {string} Plain text.
  */
 function stripHtmlToText( html ) {
 	if ( typeof html !== 'string' ) {
 		return '';
 	}
-	return html.replace( /<[^>]+>/g, '' ).trim();
+	return new window.DOMParser()
+		.parseFromString( html, 'text/html' )
+		.body.textContent.trim();
+}
+
+/**
+ * Escapes plain text for the value of a RichText, which reads HTML. Same characters as
+ * RichText itself: a value that differs from its own would be parsed again while typing.
+ *
+ * @param {string} text Plain text.
+ * @return {string} HTML string.
+ */
+function escapeText( text ) {
+	return text.replace( /&/g, '&amp;' ).replace( /</g, '&lt;' );
 }
 
 /**
@@ -314,7 +328,7 @@ export default function LocationEdit( {
 					ref={ richTextMergedRef }
 					{ ...blockPropsForRichText }
 					tagName={ tagName }
-					value={ customName }
+					value={ escapeText( customName ) }
 					onChange={ persistCustomName }
 					placeholder={ editModePlaceholder }
 					allowedFormats={ [] }
