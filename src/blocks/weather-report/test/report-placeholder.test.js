@@ -2,7 +2,7 @@
  * External dependencies
  */
 import { act } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 /**
  * WordPress dependencies
@@ -43,34 +43,28 @@ vi.mock( '@wordpress/components', () => ( {
 vi.mock( '@wordpress/compose', () => ( {
 	useResizeObserver: () => undefined,
 } ) );
-vi.mock( '../../../block-editor/components/search-location-modal', () => ( {
-	default: ( { isOpen, onSelect } ) =>
-		isOpen ? (
-			<button
-				data-testid="modal"
-				onClick={ () =>
-					onSelect( {
-						latitude: 48.8566,
-						longitude: 2.3522,
-						name: 'Paris',
-					} )
-				}
-			/>
-		) : null,
+vi.mock( '../edit/pattern-toolbar', () => ( { default: () => null } ) );
+
+// The designs: none unless a test registers some, their modal a button
+// that stands for the one picked.
+const reportPatterns = vi.hoisted( () => ( { list: [] } ) );
+vi.mock( '../edit/pattern-selection', () => ( {
+	useReportPatterns: () => reportPatterns.list,
+	default: () => <div data-testid="pattern-modal" />,
 } ) );
 
 const BLOCK_TYPE = { title: 'Weather' };
 
 const VARIATIONS = [
 	{
-		name: 'elio/current-weather',
-		title: 'Default',
+		name: 'elio/observation',
+		title: 'Observation',
 		attributes: {},
 		innerBlocks: [ [ 'elio/location' ], [ 'elio/temperature' ] ],
 	},
 	{
-		name: 'elio/current-weather-minimalist',
-		title: 'Minimal',
+		name: 'elio/observation-minimal',
+		title: 'Minimal Observation',
 		attributes: {
 			layout: {
 				type: 'flex',
@@ -130,14 +124,18 @@ const button = ( container, text ) =>
 	);
 
 describe( 'weather-report placeholder', () => {
+	beforeEach( () => {
+		reportPatterns.list = [];
+	} );
+
 	it( 'gives the report the layout of the variation picked after "Start blank"', () => {
 		const { container, setAttributes, replaceInnerBlocks } =
 			renderPlaceholder();
 
 		click( button( container, 'Start blank' ) );
-		click( button( container, 'Minimal' ) );
+		click( button( container, 'Minimal Observation' ) );
 
-		// Minimal lays the icon and the temperature out in a row, as its icon shows.
+		// Minimal Observation lays the icon and the temperature out in a row, as its icon shows.
 		expect( setAttributes ).toHaveBeenCalledWith( {
 			layout: {
 				type: 'flex',
@@ -152,20 +150,29 @@ describe( 'weather-report placeholder', () => {
 		);
 	} );
 
-	it( 'fills the report with the default variation once a location is picked', () => {
-		const { container, setAttributes, replaceInnerBlocks } =
-			renderPlaceholder();
-
-		click( button( container, 'Search a location' ) );
-		click( container.querySelector( '[data-testid="modal"]' ) );
-
-		expect( setAttributes ).toHaveBeenCalledWith( {
-			location: { latitude: 48.8566, longitude: 2.3522, name: 'Paris' },
+	describe( 'with designs registered', () => {
+		beforeEach( () => {
+			reportPatterns.list = [ { name: 'elio/observation-compact' } ];
 		} );
-		expect( replaceInnerBlocks ).toHaveBeenCalledWith(
-			'report',
-			[ { name: 'elio/location' }, { name: 'elio/temperature' } ],
-			false
-		);
+
+		it( 'opens them from "Choose"', () => {
+			const { container } = renderPlaceholder();
+
+			expect(
+				container.querySelector( '[data-testid="pattern-modal"]' )
+			).toBeNull();
+
+			click( button( container, 'Choose' ) );
+
+			expect(
+				container.querySelector( '[data-testid="pattern-modal"]' )
+			).not.toBeNull();
+		} );
+	} );
+
+	it( 'offers no "Choose" without designs', () => {
+		const { container } = renderPlaceholder();
+
+		expect( button( container, 'Choose' ) ).toBeUndefined();
 	} );
 } );

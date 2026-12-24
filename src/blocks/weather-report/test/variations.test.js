@@ -20,7 +20,7 @@ describe( 'weather-report variations', () => {
 
 	it( 'puts the credit on a line of its own below the row of Minimal, with its default style', () => {
 		const minimal = variations.find(
-			( { name } ) => name === 'elio/current-weather-minimalist'
+			( { name } ) => name === 'elio/observation-minimal'
 		);
 		const { style } = minimal.innerBlocks.at( -1 )[ 1 ];
 
