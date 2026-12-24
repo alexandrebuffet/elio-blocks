@@ -20,6 +20,9 @@
 	},
 	"overrides": {
 		"tinypool": "^2.1.2",
-		"websocket-driver": "^0.8.0"
+		"websocket-driver": "^0.8.0",
+		"domutils": "^4.1.0",
+		"parse5": "^8.1.1",
+		"serialize-javascript": "^7.0.3"
 	}
 }
